@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  code-server:
+    image: lscr.io/linuxserver/code-server:latest
+    container_name: vysio-code-server
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - PASSWORD=${PASSWORD:-vysiopassword123}
+      - DEFAULT_WORKSPACE=/config/workspace
+    volumes:
+      - ./config:/config
+      - ./workspace:/config/workspace
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: vysio-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./caddy_data:/data
+      - ./caddy_config:/config
+    depends_on:
+      - code-server

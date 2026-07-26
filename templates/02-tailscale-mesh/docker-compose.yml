@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  code-server:
+    image: lscr.io/linuxserver/code-server:latest
+    container_name: vysio-code-server
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - PASSWORD=${PASSWORD:-vysiopassword123}
+      - DEFAULT_WORKSPACE=/config/workspace
+    volumes:
+      - ./config:/config
+      - ./workspace:/config/workspace
+    network_mode: "service:tailscale"
+
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: vysio-tailscale
+    hostname: vysio-code-server
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+    volumes:
+      - ./tailscale-state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    restart: unless-stopped

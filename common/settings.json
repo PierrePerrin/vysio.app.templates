@@ -1,0 +1,12 @@
+{
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.mouseWheelZoom": true,
+  "workbench.list.smoothScrolling": true,
+  "keyboard.dispatch": "keyCode",
+  "terminal.integrated.gpuAcceleration": "off",
+  "terminal.integrated.cursorBlinking": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "workbench.preferredColorTheme": "Default Dark Modern"
+}
