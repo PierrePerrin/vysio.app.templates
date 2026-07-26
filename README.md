@@ -5,12 +5,12 @@
   **Ready-to-deploy Docker Compose templates for running `code-server` optimized for Vysio on iPad.**
 
   [![Website](https://img.shields.io/badge/Website-vysio.app-111827?style=for-the-badge&logo=safari&logoColor=white)](https://vysio.app)
-  [![TestFlight Beta](https://img.shields.io/badge/TestFlight-Join%20Beta-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/6UZqZvdA)
+  [![Waitlist](https://img.shields.io/badge/Waitlist-Join%20Early%20Access-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://vysio.app)
   [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](./LICENSE)
 
   <br />
 
-  [📱 Website](https://vysio.app) • [🧪 Join TestFlight Beta](https://testflight.apple.com/join/6UZqZvdA) • [💬 Report an Issue](https://github.com/PierrePerrin/vysio.app.feedback/issues)
+  [📱 Website & Waitlist](https://vysio.app) • [💬 Report an Issue](https://github.com/PierrePerrin/vysio.app.feedback/issues)
 
 </div>
 
