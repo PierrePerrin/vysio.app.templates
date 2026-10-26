@@ -1,8 +1,10 @@
 <div align="center">
 
+  <img src="assets/vysio-icon.png" alt="Vysio app icon" width="128" />
+
   # ⚡ Vysio Templates & Self-Hosting Starter Kits
 
-  **Ready-to-deploy Docker Compose templates for running `code-server` optimized for Vysio on iPad.**
+  **Ready-to-deploy Docker Compose templates for running `code-server` with Vysio on iPhone and iPad.**
 
   [![Website](https://img.shields.io/badge/Website-vysio.app-111827?style=for-the-badge&logo=safari&logoColor=white)](https://vysio.app)
   [![Waitlist](https://img.shields.io/badge/Waitlist-Join%20Early%20Access-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://vysio.app)
@@ -13,6 +15,21 @@
   [📱 Website & Waitlist](https://vysio.app) • [💬 Report an Issue](https://github.com/PierrePerrin/vysio.app.feedback/issues)
 
 </div>
+
+---
+
+## 🌐 About Vysio
+
+Vysio is a developer browser for iPhone and iPad. Alongside the self-hosted `code-server` instances in these templates, the app includes:
+
+- A native tabbed browser with private tabs, Reader, bookmarks, history, and downloads.
+- A built-in Web Inspector for DOM/CSS editing, console, and network debugging.
+- GitHub Codespaces, self-hosted `code-server`, and SSH terminal tabs.
+- An Omnibar and Agent for browser/workspace actions and page or history answers.
+- Keychain-backed credentials, Face ID/Touch ID app lock, and iCloud sync for bookmarks and history.
+- Magic Keyboard shortcuts and multi-window support on iPad.
+
+Learn more about [Vysio](https://vysio.app) or browse the [app source](https://github.com/PierrePerrin/vysio).
 
 ---
 
@@ -55,7 +72,7 @@ cp .env.example .env
 docker compose up -d
 ```
 
-Open **Vysio** on your iPad, add your server URL `http://<server-ip>:8080`, and enter your password!
+Open **Vysio** on your iPhone or iPad, add your server URL `http://<server-ip>:8080`, and enter your password!
 
 ---
 
