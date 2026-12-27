@@ -2,3 +2,10 @@
 .DS_Store
 node_modules/
 *.log
+
+# What the containers write next to each docker-compose.yml
+templates/*/config/
+templates/*/workspace/
+templates/*/tailscale-state/
+templates/*/caddy_data/
+templates/*/caddy_config/
