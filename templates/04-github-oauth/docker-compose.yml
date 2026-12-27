@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   code-server:
     image: lscr.io/linuxserver/code-server:latest
@@ -9,26 +7,45 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Etc/UTC
-      - AUTH=none # OAuth2 Proxy handles authentication
       - DEFAULT_WORKSPACE=/config/workspace
     volumes:
       - ./config:/config
       - ./workspace:/config/workspace
+    # No PASSWORD, so code-server has no login of its own: oauth2-proxy is the only way in.
+    # Never publish its port 8443.
 
   oauth2-proxy:
-    image: quay.io/oauth2-proxy/oauth2-proxy:v7.6.0
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6
     container_name: vysio-oauth2-proxy
     restart: unless-stopped
-    ports:
-      - "4180:4180"
     environment:
       - OAUTH2_PROXY_PROVIDER=github
-      - OAUTH2_PROXY_CLIENT_ID=${GITHUB_CLIENT_ID}
-      - OAUTH2_PROXY_CLIENT_SECRET=${GITHUB_CLIENT_SECRET}
-      - OAUTH2_PROXY_COOKIE_SECRET=${COOKIE_SECRET}
+      - OAUTH2_PROXY_CLIENT_ID=${GITHUB_CLIENT_ID:?Set GITHUB_CLIENT_ID in .env}
+      - OAUTH2_PROXY_CLIENT_SECRET=${GITHUB_CLIENT_SECRET:?Set GITHUB_CLIENT_SECRET in .env}
+      - OAUTH2_PROXY_COOKIE_SECRET=${COOKIE_SECRET:?Set COOKIE_SECRET in .env}
+      # Only these GitHub accounts get in. Without this line, every GitHub account would.
+      - OAUTH2_PROXY_GITHUB_USERS=${GITHUB_USERS:?Set GITHUB_USERS in .env}
+      # Any e-mail domain, for the accounts listed above.
       - OAUTH2_PROXY_EMAIL_DOMAINS=*
-      - OAUTH2_PROXY_UPSTREAM=http://code-server:8443
+      - OAUTH2_PROXY_UPSTREAMS=http://code-server:8443
       - OAUTH2_PROXY_HTTP_ADDRESS=0.0.0.0:4180
-      - OAUTH2_PROXY_REDIRECT_URL=${REDIRECT_URL}
+      - OAUTH2_PROXY_REDIRECT_URL=https://${DOMAIN_NAME:?Set DOMAIN_NAME in .env}/oauth2/callback
+      - OAUTH2_PROXY_REVERSE_PROXY=true
     depends_on:
       - code-server
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: vysio-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME:?Set DOMAIN_NAME in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./caddy_data:/data
+      - ./caddy_config:/config
+    depends_on:
+      - oauth2-proxy
