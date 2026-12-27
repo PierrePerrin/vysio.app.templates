@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   code-server:
     image: lscr.io/linuxserver/code-server:latest
@@ -9,7 +7,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Etc/UTC
-      - PASSWORD=${PASSWORD:-vysiopassword123}
+      - PASSWORD=${PASSWORD:?Set PASSWORD in .env}
       - DEFAULT_WORKSPACE=/config/workspace
     volumes:
       - ./config:/config
@@ -23,7 +21,7 @@ services:
       - "80:80"
       - "443:443"
     environment:
-      - DOMAIN_NAME=${DOMAIN_NAME}
+      - DOMAIN_NAME=${DOMAIN_NAME:?Set DOMAIN_NAME in .env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
       - ./caddy_data:/data

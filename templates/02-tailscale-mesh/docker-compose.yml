@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   code-server:
     image: lscr.io/linuxserver/code-server:latest
@@ -9,25 +7,33 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Etc/UTC
-      - PASSWORD=${PASSWORD:-vysiopassword123}
+      - PASSWORD=${PASSWORD:?Set PASSWORD in .env}
       - DEFAULT_WORKSPACE=/config/workspace
     volumes:
       - ./config:/config
       - ./workspace:/config/workspace
+    # Shares Tailscale's network: reachable from your tailnet, and from nowhere else.
     network_mode: "service:tailscale"
 
   tailscale:
     image: tailscale/tailscale:latest
     container_name: vysio-tailscale
+    # The name in your tailnet: https://vysio-code-server.<your-tailnet>.ts.net
     hostname: vysio-code-server
+    restart: unless-stopped
     environment:
-      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_AUTHKEY=${TS_AUTHKEY:?Set TS_AUTHKEY in .env}
+      # Signs in once: restarts keep working after the auth key expires.
+      - TS_AUTH_ONCE=true
       - TS_STATE_DIR=/var/lib/tailscale
       - TS_USERSPACE=false
+      # Tailscale Serve puts HTTPS, with a trusted certificate, in front of code-server.
+      - TS_SERVE_CONFIG=/config/serve.json
     volumes:
       - ./tailscale-state:/var/lib/tailscale
+      - ./tailscale-config:/config:ro
+    devices:
       - /dev/net/tun:/dev/net/tun
     cap_add:
       - NET_ADMIN
       - NET_RAW
-    restart: unless-stopped

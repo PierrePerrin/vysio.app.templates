@@ -2,80 +2,91 @@
 
   <img src="assets/vysio-icon.png" alt="Vysio app icon" width="128" />
 
-  # ⚡ Vysio Templates & Self-Hosting Starter Kits
+  # Vysio Templates
 
-  **Ready-to-deploy Docker Compose templates for running `code-server` with Vysio on iPhone and iPad.**
+  **Run VS Code on your own server with `code-server`, and open it in Vysio on iPhone and iPad.**
 
+  [![App Store](https://img.shields.io/badge/App%20Store-Download%20Vysio-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/id6755116840)
   [![Website](https://img.shields.io/badge/Website-vysio.app-111827?style=for-the-badge&logo=safari&logoColor=white)](https://vysio.app)
-  [![Waitlist](https://img.shields.io/badge/Waitlist-Join%20Early%20Access-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://vysio.app)
   [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](./LICENSE)
 
   <br />
 
-  [📱 Website & Waitlist](https://vysio.app) • [💬 Report an Issue](https://github.com/PierrePerrin/vysio.app.feedback/issues)
+  [📖 Step-by-step guide](https://vysio.app/en/blog/self-hosted-code-server-ssh-ipad-vysio) • [💬 Ask a question](https://github.com/PierrePerrin/vysio.app.feedback/discussions) • [🐛 Report a problem](https://github.com/PierrePerrin/vysio.app.feedback/issues/new?template=bug_report.yml)
 
 </div>
 
 ---
 
-## 🌐 About Vysio
+## 📦 Pick a template
 
-Vysio is a developer browser for iPhone and iPad. Alongside the self-hosted `code-server` instances in these templates, the app includes:
+Each one is a Docker Compose setup. You need a machine that stays on (a home server, a Mac mini, a VPS) with [Docker](https://docs.docker.com/get-started/get-docker/).
 
-- A native tabbed browser with private tabs, Reader, bookmarks, history, and downloads.
-- A built-in Web Inspector for DOM/CSS editing, console, and network debugging.
-- GitHub Codespaces, self-hosted `code-server`, and SSH terminal tabs.
-- An Omnibar and Agent for browser/workspace actions and page or history answers.
-- Keychain-backed credentials, Face ID/Touch ID app lock, and iCloud sync for bookmarks and history.
-- Magic Keyboard shortcuts and multi-window support on iPad.
-
-Learn more about [Vysio](https://vysio.app) or browse the [app source](https://github.com/PierrePerrin/vysio).
-
----
-
-## 📦 Included Templates
-
-Choose the deployment template that matches your self-hosting environment:
-
-| Template | Auth Strategy | Recommended For | Network Setup |
+| Template | Sign-in | Best for | Address in Vysio |
 | :--- | :--- | :--- | :--- |
-| [**`01-quickstart-password`**](./templates/01-quickstart-password) | Static Password | Quick local testing & private LAN | Local port mapping (`:8080`) |
-| [**`02-tailscale-mesh`**](./templates/02-tailscale-mesh) | Password + Tailscale | Secure remote access without open ports | Private Tailnet WireGuard Mesh |
-| [**`03-caddy-domain-ssl`**](./templates/03-caddy-domain-ssl) | Password + Let's Encrypt | VPS hosting with custom domain | Caddy Reverse Proxy (`:80 / :443`) |
-| [**`04-github-oauth`**](./templates/04-github-oauth) | GitHub Single Sign-On | GitHub OAuth 2.0 authentication | `oauth2-proxy` + Reverse Proxy |
+| [**`02-tailscale-mesh`**](./templates/02-tailscale-mesh) | Password + your tailnet | **Most people.** Reach home from anywhere, without opening a port | `https://….ts.net` |
+| [**`03-caddy-domain-ssl`**](./templates/03-caddy-domain-ssl) | Password | A VPS with your own domain | `https://code.example.com` |
+| [**`04-github-oauth`**](./templates/04-github-oauth) | Your GitHub account | The same, without a password to remember | `https://code.example.com` |
+| [**`01-quickstart-password`**](./templates/01-quickstart-password) | Password | A first try on your own network, in a computer's browser | None: plain HTTP |
+
+**HTTPS matters.** Over plain `http://`, iPadOS and iOS can block VS Code's live connection, and the editor stays blank. Templates 02, 03 and 04 all serve `code-server` with a trusted certificate.
 
 ---
 
-## ⌨️ Pre-Configured iPad Settings
+## 📱 Open it in Vysio
 
-All templates can be paired with our iPad-optimized VS Code settings file: [`common/settings.json`](./common/settings.json).
+1. Start a template and check that its address opens in a browser.
+2. In Vysio, go to **Settings › Accounts › Add Account › Custom Server** and enter the full address, starting with `https://`.
+3. Sign in as you would in a browser. The server opens in a tab, and VS Code gets its own shortcuts: `Cmd+P`, `Cmd+Shift+P`, `Cmd+W`…
 
-These settings include:
-- **Smooth Cursor & Touch Animations**: Enhanced scrolling and editing responsiveness.
-- **Keyboard Event Dispatch**: Fixed keycode mappings for Magic Keyboard layouts on iPadOS.
-- **WebGL Acceleration Tweaks**: Optimized WebKit rendering stability for mobile webviews.
-
-### How to Apply iPad Settings:
-Copy [`common/settings.json`](./common/settings.json) into your `code-server` configuration directory under `/config/data/User/settings.json`.
+Custom servers are part of **Vysio Pro**. In the free version, you can still open the address in a normal web tab, where `Cmd+W` closes the tab.
 
 ---
 
-## 🚀 Quickstart Example (Option 1)
+## Which code server?
+
+Several products have nearly the same name. This is what each one is, and how to open it in Vysio:
+
+| Product | Made by | Where your code runs | In Vysio |
+| :--- | :--- | :--- | :--- |
+| [**code-server**](https://github.com/coder/code-server) | Coder, open source | Your own machine | Custom Server. **This is what these templates install.** |
+| [**openvscode-server**](https://github.com/gitpod-io/openvscode-server) | Gitpod, open source | Your own machine | Custom Server, over HTTPS too |
+| [**VS Code Server**](https://code.visualstudio.com/docs/remote/vscode-server) (`code tunnel`) | Microsoft | Your own machine | Open the `vscode.dev/tunnel/…` link it gives you |
+| [**GitHub Codespaces**](https://github.com/features/codespaces) | GitHub (Microsoft) | GitHub's cloud | Sign in with GitHub. There's no server to set up |
+| [**vscode.dev**](https://vscode.dev) and **github.dev** | Microsoft | Only in the browser: no terminal | Open the address |
+
+Links to `vscode.dev` and `github.dev` open with VS Code's shortcuts, in the free version too.
+
+---
+
+## ⌨️ Editor settings for iPad
+
+[`common/settings.json`](./common/settings.json) works with every template:
+
+- **Remapped keys work**: VS Code follows what you set in iPadOS, such as Caps Lock as Escape or Control.
+- **Steadier terminal**: it's drawn without the GPU.
+- **Files save by themselves**, one second after you stop typing.
+- Smooth cursor and scrolling, zoom with `Ctrl` and the scroll wheel, and the Dark Modern theme.
+
+To use it, run this in the template's folder, after its first start:
 
 ```bash
-git clone https://github.com/PierrePerrin/vysio.app.templates.git
-cd vysio.app.templates/templates/01-quickstart-password
-
-cp .env.example .env
-# Edit .env and set your password
-
-docker compose up -d
+sudo cp ../../common/settings.json config/data/User/settings.json
 ```
 
-Open **Vysio** on your iPhone or iPad, add your server URL `http://<server-ip>:8080`, and enter your password!
+It replaces the editor's current settings. Reload the page to see the change.
+
+---
+
+## 🩺 The editor stays blank
+
+- The address must start with `https://`, with a certificate your iPad or iPhone trusts. A self-signed one isn't enough.
+- With Tailscale, use the full `https://….ts.net` name, not the `100.x.y.z` address.
+- Open the same address in Safari. If it's blank there too, look at the server: `docker compose logs`.
+- Still stuck? [Tell us how the server is reached](https://github.com/PierrePerrin/vysio.app.feedback/issues/new?template=bug_report.yml).
 
 ---
 
 ## 📄 License
 
-This repository is licensed under the [MIT License](./LICENSE).
+[MIT](./LICENSE)

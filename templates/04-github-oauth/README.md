@@ -1,23 +1,29 @@
-# 🐙 Template 04: GitHub OAuth 2.0 Authentication
+# 🐙 Template 04: Sign in with GitHub
 
-Secure your `code-server` instance using **GitHub Single Sign-On (SSO)** via `oauth2-proxy`.
+Protects `code-server` with your GitHub account instead of a password, through [`oauth2-proxy`](https://oauth2-proxy.github.io/oauth2-proxy/). Only the GitHub accounts you list get in. [Caddy](https://caddyserver.com) serves it all over HTTPS on your domain.
 
-## 🚀 Setup Instructions
+> [!WARNING]
+> **Already using this template? Look for `GITHUB_USERS` in your `docker-compose.yml`.** If it isn't there, you have the first version, which didn't restrict who could sign in: once running, it accepted **any** GitHub account, and `code-server` gives a full terminal. Update to this version.
 
-1. Register a **New OAuth Application** on GitHub:
-   - Go to [GitHub Developer Settings > OAuth Apps](https://github.com/settings/developers).
-   - Set **Homepage URL**: `https://code.yourdomain.com`
-   - Set **Authorization callback URL**: `https://code.yourdomain.com/oauth2/callback`
-2. Copy `.env.example` to `.env`:
+## 🚀 Setup
+
+1. Point your domain's DNS `A` record (for example `code.example.com`) to your server's IP address, and open ports **80** and **443**.
+2. On GitHub, register a **New OAuth app** in [Settings › Developer settings › OAuth Apps](https://github.com/settings/developers):
+   - **Homepage URL**: `https://code.example.com`
+   - **Authorization callback URL**: `https://code.example.com/oauth2/callback`
+3. Copy `.env.example` to `.env`:
    ```bash
    cp .env.example .env
    ```
-3. Fill in `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and generate a random `COOKIE_SECRET`:
+4. In `.env`, set `DOMAIN_NAME`, your GitHub username in `GITHUB_USERS`, and the app's `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
+5. Generate the `COOKIE_SECRET` and paste it in `.env`:
    ```bash
-   openssl rand -base64 32
+   openssl rand -base64 32 | tr -- '+/' '-_'
    ```
-4. Start the container stack:
+6. Start the stack:
    ```bash
    docker compose up -d
    ```
-5. Open **Vysio** on your iPad, add your workspace URL (`https://code.yourdomain.com`), and authenticate with your GitHub account!
+7. In **Vysio**, on your iPad or iPhone, add a custom server with `https://code.example.com` and sign in with GitHub.
+
+To check the restriction, sign in with a GitHub account that isn't in `GITHUB_USERS`: you must get an error page, not the editor.

@@ -8,5 +8,5 @@
   "terminal.integrated.cursorBlinking": true,
   "files.autoSave": "afterDelay",
   "files.autoSaveDelay": 1000,
-  "workbench.preferredColorTheme": "Default Dark Modern"
+  "workbench.colorTheme": "Dark Modern"
 }

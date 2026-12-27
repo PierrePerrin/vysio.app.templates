@@ -1,19 +1,20 @@
-# 🌐 Template 03: Custom Domain with Automatic HTTPS (Caddy Reverse Proxy)
+# 🌐 Template 03: Your own domain, with automatic HTTPS
 
-Production-ready setup for hosting `code-server` on a VPS with automatic free SSL certificates from Let's Encrypt managed by Caddy.
+Runs `code-server` on a VPS behind [Caddy](https://caddyserver.com), which gets and renews a free certificate for your domain.
 
-## 🚀 Setup Instructions
+This server is on the public internet, and a password is all that protects a full terminal. Choose a long, unique one, or use [template 04](../04-github-oauth) to sign in with GitHub instead.
 
-1. Point your domain's DNS `A` record (e.g. `code.yourdomain.com`) to your VPS IP address.
-2. Copy `.env.example` to `.env`:
+## 🚀 Setup
+
+1. Point your domain's DNS `A` record (for example `code.example.com`) to your server's IP address.
+2. Open ports **80** and **443** in the server's firewall. Caddy needs both to get the certificate.
+3. Copy `.env.example` to `.env`:
    ```bash
    cp .env.example .env
    ```
-3. Set your `DOMAIN_NAME` and secret `PASSWORD` in `.env`.
-4. Launch the stack:
+4. Set `DOMAIN_NAME` and your own `PASSWORD` in `.env`.
+5. Start the stack:
    ```bash
    docker compose up -d
    ```
-5. On your iPad:
-   - Open **Vysio** and enter your workspace URL: `https://code.yourdomain.com`.
-   - Enter your password to log in!
+6. In **Vysio**, on your iPad or iPhone, add a custom server with `https://code.example.com` and enter your password.
